@@ -1,4 +1,4 @@
-// ===== Planet data: each planet = one study time =====
+// Planets: focus and break length (minutes), distance from Earth (km), stamp color
 const PLANETS = {
   moon:   { name: "Moon",   focus: 25, rest: 5,  km: 384400,     color: "#6b6760" },
   mars:   { name: "Mars",   focus: 45, rest: 5, km: 225000000,  color: "#c2452c" },
@@ -13,12 +13,12 @@ const REST_TIPS = [
   "walk around for a minute"
 ];
 
-// ===== Storage keys =====
+// localStorage keys
 const STORAGE_KEY = "voyageSessions"; // finished missions
 const GOAL_KEY = "voyageGoal";        // daily goal (minutes)
 const NAME_KEY = "voyageName";        // last passenger name
 
-// ===== State =====
+// Timer state
 let planet = "moon";      // chosen planet
 let mode = "focus";       // "focus" or "rest"
 let totalSeconds = 0;
@@ -30,7 +30,7 @@ const $ = id => document.getElementById(id);
 const orbitPath = $("orbitPath");
 const rocket = $("rocket");
 
-// ================= 1. Pages =================
+// Pages
 function showPage(pageId) {
   stopTimer();
   $("flight").classList.remove("active");
@@ -57,7 +57,7 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
 $("toStep2").addEventListener("click", () => showStep("step2"));
 $("backBtn").addEventListener("click", () => showStep("step1"));
 
-// ================= 2. Choose planet & boarding pass =================
+// Planet choice and boarding pass
 document.querySelectorAll(".planet").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".planet").forEach(b => b.classList.remove("selected"));
@@ -92,7 +92,7 @@ function launch() {
   startTimer();
 }
 
-// ================= 3. Timer =================
+// Timer
 function formatTime(sec) {
   return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
 }
@@ -137,8 +137,8 @@ function moveRocket(progress) {
 }
 
 function startTimer() {
-  // Save the END time, not just "minus 1 every second".
-  // Then the timer stays correct even if the tab is in the background.
+  // Keep the end time and work out the time left from the clock.
+  // Browsers slow down setInterval in background tabs, so counting ticks would drift.
   endTime = Date.now() + secondsLeft * 1000;
   intervalId = setInterval(tick, 250);
   $("pauseBtn").textContent = "❚❚";
@@ -183,7 +183,7 @@ $("pauseBtn").addEventListener("click", () => {
 });
 
 $("skipBtn").addEventListener("click", () => {
-  // Skipping does NOT save the mission
+  // A skipped flight is not saved
   setMode(mode === "focus" ? "rest" : "focus");
   $("message").textContent = "skipped (no stamp). press ▶ to start";
 });
@@ -204,7 +204,7 @@ function playBeep() {
   }
 }
 
-// ================= 4. Saving data (localStorage) =================
+// Saving data
 function todayString() {
   const d = new Date();
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -234,7 +234,7 @@ function todaySessions() {
   return loadSessions().filter(s => s.date === todayString());
 }
 
-// ================= 5. Passport (today's stats) =================
+// Passport (today's stats)
 function renderPassport() {
   const sessions = todaySessions();
   const total = sessions.reduce((sum, s) => sum + s.minutes, 0);
@@ -264,7 +264,7 @@ function renderPassport() {
     stamp.style.setProperty("--c", p.color);
     stamp.style.setProperty("--r", `${(i * 37) % 24 - 12}deg`); // different tilt for each stamp
     stamp.innerHTML = `<span>arrived</span><b>${p.name}</b><span>${s.time}</span><i></i>`;
-    stamp.querySelector("i").textContent = s.task; // textContent = safe from HTML injection
+    stamp.querySelector("i").textContent = s.task; // textContent shows typed HTML as plain text
     stamps.appendChild(stamp);
   });
 
@@ -295,7 +295,7 @@ $("clearBtn").addEventListener("click", () => {
   renderPassport();
 });
 
-// ================= Start =================
+// On page load
 $("goalInput").value = localStorage.getItem(GOAL_KEY) || 120;
 $("nameInput").value = localStorage.getItem(NAME_KEY) || "";
 
