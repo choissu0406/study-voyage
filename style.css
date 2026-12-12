@@ -1,4 +1,4 @@
-/* ===== Colors & fonts ===== */
+/* Colors and fonts */
 :root {
   --ink: #1d1d1d;
   --paper: #fbf7ee;
@@ -14,7 +14,7 @@
 body { font-family: "DM Sans", sans-serif; color: var(--ink); min-height: 100vh; background: var(--night); }
 button { font-family: inherit; color: inherit; cursor: pointer; }
 
-/* ===== Night sky with stars (only CSS gradients) ===== */
+/* Night sky with stars (only CSS gradients) */
 .sky {
   position: fixed;
   inset: 0;
@@ -31,7 +31,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 }
 @keyframes twinkle { from { opacity: 1; } to { opacity: 0.85; } }
 
-/* ===== Paper card ===== */
+/* Paper card */
 .space {
   min-height: 100vh;
   display: flex;
@@ -45,7 +45,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   min-height: 500px;
   background: var(--paper);
   border: 3px solid var(--ink);
-  border-radius: 8px 16px 10px 20px / 18px 8px 22px 10px; /* uneven = hand-drawn */
+  border-radius: 8px 16px 10px 20px / 18px 8px 22px 10px; /* uneven corners look hand-drawn */
   padding: 22px 34px 34px;
   box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.35);
 }
@@ -61,7 +61,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 }
 .tab.active { background: var(--ink); color: var(--paper); }
 
-/* ===== Pages & steps ===== */
+/* Pages and steps */
 .page, .step { display: none; }
 .page.active, .step.active {
   display: flex;
@@ -96,7 +96,7 @@ h2 { font-size: 1rem; font-weight: 500; margin: 24px 0 10px; align-self: flex-st
   color: #555;
 }
 
-/* ===== Step 1: planets ===== */
+/* Step 1: planets */
 .planets { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .planet {
   width: 150px;
@@ -115,7 +115,7 @@ h2 { font-size: 1rem; font-weight: 500; margin: 24px 0 10px; align-self: flex-st
 .planet:hover { transform: translateY(-4px); }
 .planet.selected { border-color: var(--ink); background: #fff; }
 
-/* ===== Step 2: boarding pass ===== */
+/* Step 2: boarding pass */
 .pass {
   display: flex;
   width: 100%;
@@ -161,7 +161,7 @@ small { font-size: 0.62rem; letter-spacing: 0.12em; color: var(--muted); }
   background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px);
 }
 
-/* ===== Passport (stats) ===== */
+/* Passport (stats) */
 #passport, #manual { align-items: stretch; }
 .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .stat {
@@ -207,7 +207,7 @@ small { font-size: 0.62rem; letter-spacing: 0.12em; color: var(--muted); }
 .row-value { width: 55px; text-align: right; color: #666; }
 .empty { color: var(--muted); font-size: 0.9rem; }
 
-/* ===== Manual ===== */
+/* Manual */
 .steps { padding-left: 20px; line-height: 2; }
 .memo {
   background: #fdf1d8;
@@ -218,7 +218,7 @@ small { font-size: 0.62rem; letter-spacing: 0.12em; color: var(--muted); }
   font-size: 0.95rem;
 }
 
-/* ===== Flight (timer) screen ===== */
+/* Flight (timer) screen */
 .flight {
   display: none;
   min-height: 100vh;
@@ -270,7 +270,7 @@ small { font-size: 0.62rem; letter-spacing: 0.12em; color: var(--muted); }
 .ctrl:hover { background: rgba(255, 255, 255, 0.12); }
 .ctrl.red { background: var(--red); border-color: var(--red); }
 
-/* ===== Mobile ===== */
+/* Mobile */
 @media (max-width: 600px) {
   .paper { padding: 18px 16px 28px; }
   .planet { width: 100px; }
