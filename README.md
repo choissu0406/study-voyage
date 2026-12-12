@@ -1,56 +1,57 @@
-# 🚀 Study Voyage
+# Study Voyage
 
-A space-travel Pomodoro timer for students.
-Pick a planet, fill in your boarding pass, and focus while your rocket flies.
-When you arrive, you get a passport stamp and a short rest.
+Study Voyage is a Pomodoro study timer with a space travel theme. You pick a planet, write your task on a boarding pass, and study while a rocket flies there. When it lands, you get a passport stamp and a short break.
 
-**Live site:** https://study-voyage.vercel.app
+Live site: https://study-voyage.vercel.app
 
-## Project Overview
-Many students sit at their desk for hours but lose focus and do not know how much they really studied.
-Study Voyage turns each focus session into a short "flight", so starting is easy and progress is easy to see.
+## Project overview
 
-- **Target users:** university students who study alone (exam season, assignments)
-- **Course:** Data Literacy Foundations, Assignment 4 (2026 Fall)
+Students often sit at a desk for hours, lose focus, and can't tell how much they actually studied. Study Voyage splits study time into short "flights" and keeps a record of each one for the day.
 
-## Main Features
+- Target users: university students who study alone, for example during exam season
+- Course: Data Literacy Foundations, Assignment 4 (2026 Fall)
+
+## Main features
+
 | Feature | Description |
 |---|---|
-| Choose a planet | Moon = 25 min, Mars = 45 min, Saturn = 60 min |
-| Boarding pass | Write your name and your mission (what you will study) |
-| Flight timer | The rocket moves from Earth to the planet as time passes. Shows km left. Pause / skip / abort. |
-| Auto rest | After arriving, a rest starts at the space station (5 min after Moon or Mars, 10 min after Saturn). A random rest tip is shown. Beep sound. |
-| Space key | Press Space to pause or resume during a flight |
-| Passport (stats) | Today's flight minutes, missions, daily goal gauge, one stamp per mission, time by mission |
-| Saving | Browser `localStorage`. No server or account needed. |
+| Planet choice | Moon 25 min, Mars 45 min, Saturn 60 min |
+| Boarding pass | Your name and your task (what you will study) |
+| Flight timer | The rocket moves from Earth to the planet as time passes and shows the km left. Pause, skip, and abort buttons. |
+| Break | Starts on its own after a flight: 5 min after Moon or Mars, 10 min after Saturn. Shows a random rest tip and plays a beep. |
+| Space key | Pauses or resumes the timer during a flight |
+| Passport | Today's minutes, number of missions, daily goal bar, one stamp per mission, minutes per task |
+| Saving | Data stays in the browser's `localStorage`. No server or account. |
 
 ## Pages
-1. **Launch** – choose planet → boarding pass
-2. **Flight** – timer screen with the moving rocket
-3. **Passport** – today's study record
-4. **Manual** – how to use
 
-## Tech Stack
-HTML, CSS, JavaScript (no framework). Google Fonts (DM Sans, Caveat). Deployed on Vercel.
-All drawings (planets, rocket, stars) are made with SVG and CSS. No image files.
+1. Launch: choose a planet, then fill in the boarding pass
+2. Flight: timer screen with the moving rocket
+3. Passport: today's study record
+4. Manual: how to use the site
 
-## File Structure
+## Tech stack
+
+Plain HTML, CSS, and JavaScript with no framework. The fonts are DM Sans and Caveat from Google Fonts. The planets, rocket, and stars are drawn with SVG and CSS, so there are no image files. The site is deployed on Vercel.
+
+## Files
+
 ```
 study-voyage/
-├── index.html   # page structure + SVG drawings
-├── style.css    # night sky, paper card, boarding pass, flight screen, mobile
+├── index.html   # page structure and SVG drawings
+├── style.css    # night sky, paper card, boarding pass, flight screen, mobile layout
 ├── script.js    # pages, timer, rocket movement, localStorage, passport
 └── README.md
 ```
 
-## How to Run Locally
-1. Clone this repository:
+## Run locally
+
+1. Clone the repository:
    ```
    git clone https://github.com/choissu0406/study-voyage.git
    ```
-2. Open `index.html` in a web browser (Chrome, Edge, Safari).
-
-No installation is needed.
+2. Open `index.html` in a browser. Nothing needs to be installed.
 
 ## Deployment
-Deployed with Vercel (static site, no build step): https://study-voyage.vercel.app
+
+Vercel, as a static site with no build step: https://study-voyage.vercel.app
