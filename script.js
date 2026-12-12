@@ -1,9 +1,17 @@
 // ===== Planet data: each planet = one study time =====
 const PLANETS = {
   moon:   { name: "Moon",   focus: 25, rest: 5,  km: 384400,     color: "#6b6760" },
-  mars:   { name: "Mars",   focus: 45, rest: 10, km: 225000000,  color: "#c2452c" },
+  mars:   { name: "Mars",   focus: 45, rest: 5, km: 225000000,  color: "#c2452c" },
   saturn: { name: "Saturn", focus: 60, rest: 10, km: 1400000000, color: "#b7800f" }
 };
+// Tips shown during rest (one is picked at random)
+const REST_TIPS = [
+  "drink a glass of water 💧",
+  "stand up and stretch",
+  "look far away for 20 seconds 👀",
+  "take 5 deep breaths",
+  "walk around for a minute"
+];
 
 // ===== Storage keys =====
 const STORAGE_KEY = "voyageSessions"; // finished missions
@@ -155,7 +163,8 @@ function finish() {
   if (mode === "focus") {
     saveSession();
     setMode("rest");
-    $("message").textContent = `arrived at ${PLANETS[planet].name}! stamp saved 🛂 rest starts now`;
+    const tip = REST_TIPS[Math.floor(Math.random() * REST_TIPS.length)];
+    $("message").textContent = `arrived at ${PLANETS[planet].name}! stamp saved 🛂 rest tip: ${tip}`;
     startTimer(); // rest starts automatically
   } else {
     setMode("focus");
@@ -289,3 +298,11 @@ $("clearBtn").addEventListener("click", () => {
 // ================= Start =================
 $("goalInput").value = localStorage.getItem(GOAL_KEY) || 120;
 $("nameInput").value = localStorage.getItem(NAME_KEY) || "";
+
+// Press Space to pause / resume during a flight
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && $("flight").classList.contains("active")) {
+    e.preventDefault();
+    $("pauseBtn").click();
+  }
+});
