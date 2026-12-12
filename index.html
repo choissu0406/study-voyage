@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Voyage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Reusable drawings (planets, rocket). Used with <use href="#..."> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="dotGray" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#e9e6df"/><circle cx="2.5" cy="2.5" r="1.4" fill="#9a968d"/></pattern>
+      <pattern id="dotRed" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f3b7a2"/><circle cx="2.5" cy="2.5" r="1.6" fill="#d4563c"/></pattern>
+      <pattern id="dotYellow" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fbe3a4"/><circle cx="2.5" cy="2.5" r="1.6" fill="#e2a72e"/></pattern>
+      <pattern id="dotBlue" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#b9d3f0"/><circle cx="2.5" cy="2.5" r="1.6" fill="#3f73b5"/></pattern>
+
+      <symbol id="moon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="url(#dotGray)" stroke="#1d1d1d" stroke-width="3"/>
+        <circle cx="35" cy="40" r="8" fill="#fff" stroke="#1d1d1d" stroke-width="2.5"/>
+        <circle cx="62" cy="62" r="11" fill="#fff" stroke="#1d1d1d" stroke-width="2.5"/>
+        <circle cx="62" cy="30" r="4" fill="#fff" stroke="#1d1d1d" stroke-width="2"/>
+      </symbol>
+      <symbol id="mars" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="url(#dotRed)" stroke="#1d1d1d" stroke-width="3"/>
+        <path d="M18 42 Q35 36 50 44 T84 40" fill="none" stroke="#1d1d1d" stroke-width="2.5"/>
+        <path d="M22 64 Q40 58 58 66 T80 62" fill="none" stroke="#1d1d1d" stroke-width="2.5"/>
+      </symbol>
+      <symbol id="saturn" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="30" fill="url(#dotYellow)" stroke="#1d1d1d" stroke-width="3"/>
+        <ellipse cx="50" cy="54" rx="47" ry="12" fill="none" stroke="#1d1d1d" stroke-width="3" transform="rotate(-14 50 54)"/>
+      </symbol>
+      <symbol id="earth" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="url(#dotBlue)" stroke="#1d1d1d" stroke-width="3"/>
+        <path d="M28 30 Q40 24 46 34 Q40 46 30 44 Z M58 52 Q72 48 76 60 Q68 74 58 68 Z" fill="#8fc28a" stroke="#1d1d1d" stroke-width="2.5"/>
+      </symbol>
+      <symbol id="rocket" viewBox="0 0 60 60">
+        <!-- drawn pointing right -->
+        <path d="M8 22 L2 12 L16 18 Z M8 38 L2 48 L16 42 Z" fill="#d4563c" stroke="#1d1d1d" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M10 20 H38 Q54 22 58 30 Q54 38 38 40 H10 Z" fill="#fff" stroke="#1d1d1d" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="38" cy="30" r="5" fill="#b9d3f0" stroke="#1d1d1d" stroke-width="2.5"/>
+        <path class="flame" d="M10 24 L0 30 L10 36" fill="#f4c04e" stroke="#1d1d1d" stroke-width="2"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Night sky with stars (made in CSS) -->
+  <div class="sky"></div>
+
+  <!-- ============ Main card (paper on the night sky) ============ -->
+  <div class="space" id="space">
+    <div class="paper">
+      <nav class="tabs">
+        <button class="tab active" data-page="launch">🚀 launch</button>
+        <button class="tab" data-page="passport">🛂 passport</button>
+        <button class="tab" data-page="manual">📖 manual</button>
+      </nav>
+
+      <!-- Page 1: Launch (2 steps) -->
+      <section id="launch" class="page active">
+
+        <!-- Step 1: choose a planet = study time -->
+        <div class="step active" id="step1">
+          <h1>where are you flying today?</h1>
+          <div class="planets">
+            <button class="planet selected" data-planet="moon">
+              <svg><use href="#moon"/></svg><b>Moon</b><span>25 min flight</span>
+            </button>
+            <button class="planet" data-planet="mars">
+              <svg><use href="#mars"/></svg><b>Mars</b><span>45 min flight</span>
+            </button>
+            <button class="planet" data-planet="saturn">
+              <svg><use href="#saturn"/></svg><b>Saturn</b><span>60 min flight</span>
+            </button>
+          </div>
+          <p class="small" id="restInfo">+ 5 min rest at the space station</p>
+          <button class="black-btn" id="toStep2">next</button>
+        </div>
+
+        <!-- Step 2: boarding pass -->
+        <div class="step" id="step2">
+          <div class="pass">
+            <div class="pass-main">
+              <p class="pass-title">BOARDING PASS · STUDY VOYAGE</p>
+              <div class="route">
+                <div><small>FROM</small><b>EARTH</b></div>
+                <span class="route-line">- - - 🚀 - - -</span>
+                <div><small>TO</small><b id="passTo">MOON</b></div>
+              </div>
+              <label class="field">
+                <small>PASSENGER</small>
+                <input type="text" id="nameInput" class="hand" placeholder="your name" maxlength="16" autocomplete="off">
+              </label>
+              <label class="field">
+                <small>MISSION (what will you study?)</small>
+                <input type="text" id="taskInput" class="hand" placeholder="linear algebra ch.5" maxlength="30" autocomplete="off">
+              </label>
+            </div>
+            <div class="pass-stub">
+              <small>FLIGHT</small><b id="passFlight">SV001</b>
+              <small>TIME</small><b id="passTime">25 MIN</b>
+              <div class="barcode"></div>
+            </div>
+          </div>
+          <button class="black-btn" id="launchBtn">launch 🚀</button>
+          <button class="link-btn" id="backBtn">← change planet</button>
+        </div>
+      </section>
+
+      <!-- Page 2: Passport (today's stats) -->
+      <section id="passport" class="page">
+        <h1>today's space passport</h1>
+        <div class="stat-grid">
+          <div class="stat"><span class="num" id="totalMinutes">0</span>flight minutes</div>
+          <div class="stat"><span class="num" id="missionCount">0</span>missions done</div>
+          <div class="stat"><span class="num" id="goalPercent">0%</span>of daily goal</div>
+        </div>
+
+        <div class="goal-row">
+          <label for="goalInput">daily goal</label>
+          <input type="number" id="goalInput" min="25" max="900" step="5" value="120"> min
+        </div>
+        <div class="fuel"><div class="fuel-fill" id="goalFill"></div></div>
+
+        <h2>stamps</h2>
+        <div class="stamps" id="stamps"></div>
+
+        <h2>time by mission</h2>
+        <div id="taskBars"></div>
+
+        <button class="link-btn left" id="clearBtn">clear today's record</button>
+      </section>
+
+      <!-- Page 3: Flight manual -->
+      <section id="manual" class="page">
+        <h1>flight manual</h1>
+        <ol class="steps">
+          <li><b>Pick a planet.</b> Moon = 25 min, Mars = 45 min, Saturn = 60 min.</li>
+          <li><b>Fill in your boarding pass:</b> your name and your mission (what you will study).</li>
+          <li><b>Launch!</b> The rocket flies while you focus. Put your phone away.</li>
+          <li>When you arrive, you get a <b>stamp</b> and <b>rest</b> at the space station.</li>
+          <li>Open your <b>passport</b> to see today's flight minutes and stamps.</li>
+        </ol>
+        <div class="memo">
+          <b>Why short flights?</b> This is the Pomodoro method. Focusing for a fixed time,
+          then resting, makes it easier to start and to keep going.
+        </div>
+        <p class="small left">Your record stays in this browser only. No account needed.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ Flight (timer) screen ============ -->
+  <div class="flight" id="flight">
+    <div class="flight-top">
+      <span class="mode" id="modeTag">in flight</span>
+      <div class="time" id="timeDisplay">25:00</div>
+      <p class="mission">captain <u id="nameText">you</u> · mission: <u id="taskText">study</u></p>
+    </div>
+
+    <!-- Route from Earth to the planet; the rocket moves along the path -->
+    <svg class="route-map" viewBox="0 0 800 300" id="routeMap">
+      <path id="orbitPath" d="M110 230 Q400 0 690 200" fill="none" stroke="#f4efe3" stroke-width="3" stroke-dasharray="10 10" opacity="0.6"/>
+      <use href="#earth" x="40" y="170" width="130" height="130"/>
+      <use id="destPlanet" href="#moon" x="620" y="140" width="140" height="140"/>
+      <g id="station" class="hidden">
+        <rect x="370" y="60" width="60" height="26" rx="4" fill="#fff" stroke="#1d1d1d" stroke-width="3"/>
+        <rect x="320" y="64" width="44" height="18" fill="url(#dotBlue)" stroke="#1d1d1d" stroke-width="3"/>
+        <rect x="436" y="64" width="44" height="18" fill="url(#dotBlue)" stroke="#1d1d1d" stroke-width="3"/>
+        <text x="400" y="78" text-anchor="middle" font-size="11" font-family="DM Sans">REST</text>
+      </g>
+      <use id="rocket" href="#rocket" width="60" height="60"/>
+    </svg>
+
+    <div class="flight-bottom">
+      <p class="distance" id="distance">384,400 km to the Moon</p>
+      <p class="message" id="message">stay focused, captain!</p>
+      <div class="controls">
+        <button class="ctrl" id="pauseBtn" title="pause">❚❚</button>
+        <button class="ctrl" id="skipBtn" title="skip">⏭</button>
+        <button class="ctrl red" id="abortBtn" title="end flight">abort</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
