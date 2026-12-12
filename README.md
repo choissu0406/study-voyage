@@ -19,7 +19,8 @@ Study Voyage turns each focus session into a short "flight", so starting is easy
 | Choose a planet | Moon = 25 min, Mars = 45 min, Saturn = 60 min |
 | Boarding pass | Write your name and your mission (what you will study) |
 | Flight timer | The rocket moves from Earth to the planet as time passes. Shows km left. Pause / skip / abort. |
-| Auto rest | After arriving, a rest (5 or 10 min) starts at the space station. Beep sound. |
+| Auto rest | After arriving, a rest starts at the space station (5 min after Moon or Mars, 10 min after Saturn). A random rest tip is shown. Beep sound. |
+| Space key | Press Space to pause or resume during a flight |
 | Passport (stats) | Today's flight minutes, missions, daily goal gauge, one stamp per mission, time by mission |
 | Saving | Browser `localStorage`. No server or account needed. |
 
